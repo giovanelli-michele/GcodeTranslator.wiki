@@ -7,6 +7,7 @@ For sake of simplicity, an order has been imposed for which these instructions a
 
 ### S-Instruction
 This instruction sets the "Speed rate" value. It needs any integer or float number.
+
 The tool recognizes both `S` and `s`.
 
 #### Example
@@ -16,6 +17,7 @@ The tool recognizes both `S` and `s`.
 
 ### E-Instruction
 This instruction sets the "Precision feed rate" value. It needs any integer or float number.
+
 The tool recognizes both `E` and `e`.
 
 #### Example
@@ -25,6 +27,7 @@ The tool recognizes both `E` and `e`.
 
 ### F-Instruction
 This instruction sets the "Feed rate" value. It needs any integer or float number.
+
 The tool recognizes both `F` and `f`.
 
 #### Example
