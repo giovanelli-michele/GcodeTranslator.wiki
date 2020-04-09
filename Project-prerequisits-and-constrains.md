@@ -22,9 +22,16 @@ You can write one of the following code:
 but if you write `G000` or `G00...0` it's considered a semantic error.
 
 #### Example
-`G0 Z10` will be translate in `Rapid positioning to [z=10]`
 
-`G00 X30 Y50 Z1` will be translate in `Rapid positioning to [x=30, y=50, z=10]`
+* ```gcode
+  G90
+  G0 Z10
+  ``` will be translate in `Rapid positioning to [x=previous_x, y=previous_y, z=10]`
+
+* ```gcode
+  G90
+  G00 X30 Y50 Z1
+  ``` will be translate in `Rapid positioning to [x=30, y=50, z=10]`
 
 ### G1
 This istruction is the "Linear Move". 
