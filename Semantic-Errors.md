@@ -36,5 +36,7 @@ The tool recognizes both `F` and `f`.
 `f0.04` will be translated to `Feed rate value  = 0.04`
 
 ### M-Instructions
+The instructions recognized by the translator are the following
++ `M00` (or `m00`, 'M0', 'm0')
 
 ### T-Instructions
