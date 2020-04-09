@@ -1,5 +1,7 @@
 This section describes the semantic errors that the translator is able to recognize and report.
 
+Once the input file has been completely parsed, all the semantic and syntactic errors that may be found are stored in a variable called `errorList`. 
+
 ### `ERR_UNAUTHORIZED_TOOL_CHANGE_OP`
 This error is detected when the translator detects a `M06` instruction without a `T` instruction immediately after.
 
