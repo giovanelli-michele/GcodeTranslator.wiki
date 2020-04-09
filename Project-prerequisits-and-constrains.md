@@ -123,6 +123,12 @@ but if you write `G002` or `G00...2` it's considered a semantic error.
 
 * ```gcode
   G90
+  g2 Z10 I40 J85
+  ``` 
+  will be translated to `Circular clockwise interpolation to [x=previous_x, y=previous_y, z=10] with center in [x=40, y=85]`
+
+* ```gcode
+  G90
   G02 X12.40 Y50 Z1 I40 K80
   ``` 
   will be translated to `Circular clockwise interpolation to [x=12.4, y=50, z=1] with center in [x=40, z=80]`
@@ -329,4 +335,5 @@ Note that a `T` instruction is not valid without a `M06` instruction immediately
 
 #### Example
 `M06 T05` will be translated to `Change tool with the one at position 05 with default configuration`
+
 `M06 T0199` will be translated to `Change tool with the one at position 01 with configuration 99`
