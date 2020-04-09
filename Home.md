@@ -1,7 +1,7 @@
-First page HelloWorld!
-* [Semantic Errors](https://github.com/giovanelli-michele/GcodeTranslator/wiki/Semantic-Errors)
+# Gcode Translator
+This tool allows to translate a Numerical Control Machine program (written in G-code language) in natural language (English more specifically).
 
-
+This functionality will enable non-expert users to better comprehend this programming language, since the instructions in the program passed as input are easily understandable.
 
 ## Indice
 - Introduzione
