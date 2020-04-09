@@ -10,6 +10,7 @@ In order to implement the functionalities inside of this project, we used these 
 + [ANTLR v3.4](https://www.antlr3.org/download/antlr-3.4-complete.jar)
 + [ANTLRWorks](https://www.antlr3.org/works/)
 + [IntelliJ IDEA](https://www.jetbrains.com/idea/)
++ For more information about the G-code language, see [RepRap documentation](https://reprap.org/wiki/G-code)
 
 ## Index
 - Introduzione
