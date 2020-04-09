@@ -371,7 +371,7 @@ Note that a `T` instruction is not valid without a `M06` instruction immediately
 `M06 T0199` will be translated to `Change tool with the one at position 01 with configuration 99`
 
 ### Comment
-The tool handels also the single-line comment. 
+The tool handles also the single-line comment. 
 
 A comment starts with the special charatcter `;` and ends with the end of the line `\n\r`. 
 
