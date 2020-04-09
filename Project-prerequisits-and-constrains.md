@@ -293,7 +293,7 @@ The tool recognizes both `X` and `x`, `Y` and `y` or `Z` and `z`.
 This is the ANTlr structure uses for dealing with circular coordinate. 
 ![circularCoordinate](https://user-images.githubusercontent.com/43436702/78892920-88e43280-7a6a-11ea-95d4-8a781aed8485.png)
 
-As you can see, this granted the use of all the possible combinations of the coordinates of the center of the circonference, but requires at least two coordinates, indeed the center coordinate can't be expressed in relative mode, so for identifying a point in the space you have to use at least two value and a plan. The omitted value of the center's coordinates is identified by the linear coordinates.
+As you can see, this granted the use of all the possible combinations of the coordinates of the center of the circonference, but requires at least two coordinates, indeed the center coordinate can't be expressed in relative mode, so for identifying a point in the space you have to use at least two value and a plan. The omitted value of the center coordinates is identified by the linear coordinates and with the relative plan.
 
 The tool recognizes both `I` and `i`, `J` and `j` or `K` and `k`.
 
