@@ -21,7 +21,18 @@ For more details of the linearCoordine see [Linear Coordinate](https://github.co
 `G00 X30 Y50 Z1`
 
 ### G1
+This istruction is the "Linear Move". 
+It needs at least one coordinate x, y or z. 
+If you specify more then one coordinate you can write them in the order that you like.
 
+You can also write `G0` or `G00`, but if you write `G000` or `G00...0`it's consider a semantic error.
+
+For more details of the linearCoordine see [Linear Coordinate](https://github.com/giovanelli-michele/GcodeTranslator/wiki/Project-prerequisits-and-constrains#linear-coordinate)
+
+#### Example
+`G1 Z10`
+
+`G01 X30 Y50 Z1`
 
 ## Linear Coordinate
 
