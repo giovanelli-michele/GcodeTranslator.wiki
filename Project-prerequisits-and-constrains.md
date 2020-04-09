@@ -370,13 +370,13 @@ Note that a `T` instruction is not valid without a `M06` instruction immediately
 
 `M06 T0199` will be translated to `Change tool with the one at position 01 with configuration 99`
 
-### Comment
+## Comment
 The tool handles also the single-line comment. 
 
 A comment starts with the special charatcter `;` and ends with the end of the line `\n\r`. 
 A comment requires a full dedicated line. It is not possible to put a comment after an instruction.
 
-#### Example
+### Example
 
 * `;This is a comment` will be translated to `/* this is a comment */`
 * This code will generate a sintax error `G01 X10 ;This is a comment`
