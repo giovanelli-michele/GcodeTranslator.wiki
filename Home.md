@@ -3,7 +3,7 @@ This tool allows to translate a Numerical Control Machine program (written in G-
 
 This functionality will enable non-expert users to better comprehend this programming language, since the instructions in the program passed as input are easily understandable after the translation.
 
-This project has been carried out as part of the "Formal Languages and Compilers" course provided by University of Bergamo within the master degree in Computer Engineering.
+This project has been carried out as part of the "Formal Languages and Compilers" course provided by University of Bergamo (Italy) within the master degree in Computer Engineering.
 
 ## Tools and IDEs used
 In order to implement the functionalities inside of this project, we used these tools and IDEs:
