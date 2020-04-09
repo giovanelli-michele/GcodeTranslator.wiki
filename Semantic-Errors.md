@@ -43,7 +43,7 @@ The instructions recognized by the translator are the following
 + `M05` (or `m05`, 'M5', 'm5') that is the "Stop tool" instruction
 + `M06` (or `m06`, 'M6', 'm6') that is used only with a T-instruction and it represents the change tool request
   + Note that a `M06` instruction is not valid without a `T` instruction immediately after.
-  + See also TODOOOOOOOOOOOOOOOOOOOOOOOO
+  + See also [T-Instructions](https://github.com/giovanelli-michele/GcodeTranslator/wiki/Semantic-Errors#t-instructions)
 + `M08` (or `m08`, 'M8', 'm8') that is the "Activation of cooling lubrificant" instruction
 + `M09` (or `m09`, 'M9', 'm9') that is the "Deactivate cooling lubrificant" instruction
 + `M10` (or `m10`) that is the "Block workpiece" instruction
