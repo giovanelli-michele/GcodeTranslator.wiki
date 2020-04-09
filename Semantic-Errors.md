@@ -8,7 +8,7 @@ If this type of error is recognized, in the error list will be added the followi
 Change tool requested but no tool specified
 ```
 
-See also [T-Instruction](https://github.com/giovanelli-michele/GcodeTranslator/wiki/Project-prerequisits-and-constrains#t-
+See also [T-Instruction](https://github.com/giovanelli-michele/GcodeTranslator/wiki/Project-prerequisits-and-constrains#t-instruction)
 
 ## `ERR_UNAUTHORIZED_TOOL_OP`
 This error is detected when the translator detects a `T` instruction without a `M06` instruction immediately before.
