@@ -11,6 +11,7 @@ The tool recognizes both `S` and `s`.
 
 #### Example
 `S1200` will be translated to `Speed rate value = 1200`
+
 `s4.01022`  will be translated to `Speed rate value = 4.01022`
 
 ### E-Instruction
@@ -19,6 +20,7 @@ The tool recognizes both `E` and `e`.
 
 #### Example
 `E10` will be translated to `Precision feed rate value  = 10`
+
 `e0.2` will be translated to `Precision feed rate value  = 0.2`
 
 ### F-Instruction
@@ -27,6 +29,7 @@ The tool recognizes both `F` and `f`.
 
 #### Example
 `F15` will be translated to `Feed rate value  = 15`
+
 `f0.04` will be translated to `Feed rate value  = 0.04`
 
 ### M-Instructions
