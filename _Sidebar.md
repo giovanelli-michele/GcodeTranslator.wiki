@@ -4,7 +4,7 @@
 * [Project prerequisits and constrains](https://github.com/giovanelli-michele/GcodeTranslator/wiki/Project-prerequisits-and-constrains)
   * [G-Instructions](https://github.com/giovanelli-michele/GcodeTranslator/wiki/Project-prerequisits-and-constrains#g-instructions)
   * [Linear Coordinate](https://github.com/giovanelli-michele/GcodeTranslator/wiki/Project-prerequisits-and-constrains#linear-coordinate)
-  *[Circular Coordinate](https://github.com/giovanelli-michele/GcodeTranslator/wiki/Project-prerequisits-and-constrains#circular-coordinate)
+  * [Circular Coordinate](https://github.com/giovanelli-michele/GcodeTranslator/wiki/Project-prerequisits-and-constrains#circular-coordinate)
   * [Technological instructions](https://github.com/giovanelli-michele/GcodeTranslator/wiki/Project-prerequisits-and-constrains#technological-instructions)
   * [Comment](https://github.com/giovanelli-michele/GcodeTranslator/wiki/Project-prerequisits-and-constrains#comment)
 * [Semantic Errors](https://github.com/giovanelli-michele/GcodeTranslator/wiki/Semantic-Errors)
