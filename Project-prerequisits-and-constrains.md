@@ -325,7 +325,7 @@ This instruction sets the new tool to be used. It is formed by two couples of nu
 
 ![tInstr](https://user-images.githubusercontent.com/43409154/78898377-fa74ae80-7a73-11ea-99d6-33f680015ed4.png)
 
-Note that a `T` instruction is not valid without a `M06` instruction immediately before. See also See also [M-Instructions](https://github.com/giovanelli-michele/GcodeTranslator/wiki/Project-prerequisits-and-constrains#m-instructions)
+Note that a `T` instruction is not valid without a `M06` instruction immediately before. See also [M-Instructions](https://github.com/giovanelli-michele/GcodeTranslator/wiki/Project-prerequisits-and-constrains#m-instructions)
 
 #### Example
 `M06 T05` will be translated to `Change tool with the one at position 05 with default configuration`
