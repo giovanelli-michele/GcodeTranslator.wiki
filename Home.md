@@ -5,7 +5,7 @@ First page HelloWorld!
 
 ## Indice
 - Introduzione
-	+ cosa fa il traduttore
+	- cosa fa il traduttore
 - Pre-Requisiti e vincoli sul linguaggio riconosciuto
 	+ Istruzioni G
 	+ Istruzioni M
@@ -16,4 +16,3 @@ First page HelloWorld!
 - Utilizzo del tool
 	+ Dove mettere l'input
 	+ Dove trovare output ed errori
-	+ 
