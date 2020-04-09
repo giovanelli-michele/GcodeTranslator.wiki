@@ -1,0 +1,2 @@
+Dott. Michele Giovanelli                                                  Master degree in Computer Engineering (2019/2020)
+Dott. Matteo Silvetti                                                     Univeristy of Bergamo (Italy)
