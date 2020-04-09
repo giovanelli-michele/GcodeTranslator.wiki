@@ -6,6 +6,6 @@
   * [Linear Coordinate](https://github.com/giovanelli-michele/GcodeTranslator/wiki/Project-prerequisits-and-constrains#linear-coordinate)
   *[Circular Coordinate](https://github.com/giovanelli-michele/GcodeTranslator/wiki/Project-prerequisits-and-constrains#circular-coordinate)
   * [Technological instructions](https://github.com/giovanelli-michele/GcodeTranslator/wiki/Project-prerequisits-and-constrains#technological-instructions)
-  *[Comment](https://github.com/giovanelli-michele/GcodeTranslator/wiki/Project-prerequisits-and-constrains#comment)
+  * [Comment](https://github.com/giovanelli-michele/GcodeTranslator/wiki/Project-prerequisits-and-constrains#comment)
 * [Semantic Errors](https://github.com/giovanelli-michele/GcodeTranslator/wiki/Semantic-Errors)
 * [Translator Input and Output](https://github.com/giovanelli-michele/GcodeTranslator/wiki/Translator-Input-and-Output)
