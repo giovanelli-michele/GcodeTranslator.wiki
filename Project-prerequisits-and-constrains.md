@@ -29,25 +29,25 @@ but if you write `G000` or `G00...0` it's considered a semantic error.
   G90
   G0 Z10
   ``` 
-  will be translated in `Rapid positioning to [x=previous_x, y=previous_y, z=10]`
+  will be translated to `Rapid positioning to [x=previous_x, y=previous_y, z=10]`
 
 * ```gcode
   G90
-  G00 X30 Y50 Z1
+  G00 X30 Y50 Z10
   ``` 
-  will be translated in `Rapid positioning to [x=30, y=50, z=10]`
+  will be translated to `Rapid positioning to [x=30, y=50, z=10]`
 
 * ```gcode
   G91
   G0 Z10
   ``` 
-  will be translated in `Rapid positioning to [z=10]`
+  will be translated to `Rapid positioning to [z=10]`
 
 * ```gcode
   G91
-  G0 X30 Y50 Z1
+  G0 X30 Y50 Z10
   ``` 
-  will be translated in `Rapid positioning to [x=30, y=50, z=10]`
+  will be translated to `Rapid positioning to [x=30, y=50, z=10]`
 
 ### G1
 This istruction is the "Linear Move". 
@@ -64,10 +64,32 @@ You can write one of the following code:
 
 but if you write `G001` or `G00...1` it's considered a semantic error.
 
-#### Example
-`G1 Z10` will be translated in `Linear interpolation positioning to [z=10]`
+**NOTE**: if it has been specified `G90`, the omitted coordinates in the istruction `G1` will be completed with the coordinates used in the previous istructions.
 
-`G01 X30 Y50 Z1` will be translated in `Linear interpolation positioning to [x=30, y=50, z=10]`
+#### Example
+* ```gcode
+  G90
+  G1 Z10.25
+  ``` 
+  will be translated to `Linear interpolation to [x=previous_x, y=previous_y, z=10.25]`
+
+* ```gcode
+  G90
+  G01 X30.24 Y50.356 Z10
+  ``` 
+  will be translated to `Linear interpolation to [x=30.24, y=50.356, z=10]`
+
+* ```gcode
+  G91
+  G1 Z10
+  ``` 
+  will be translated to `Linear interpolation to [z=10]`
+
+* ```gcode
+  G91
+  G1 X30 Y50 Z10
+  ``` 
+  will be translated to `Linear interpolation to [x=30, y=50, z=10]`
 
 ### G2
 This istruction is the "Clockwise Arc". 
@@ -89,10 +111,33 @@ You can write one of the following code:
 
 but if you write `G002` or `G00...2` it's considered a semantic error.
 
-#### Example
-`G2 Z10 I40 J85` will be translated in `Circular clockwise interpolation to [z=10] with center in [x=40, y=85]`
+**NOTE**: if it has been specified `G90`, the omitted coordinates in the istruction `G2` will be completed with the coordinates used in the previous istructions.
 
-`G02 X12.40 Y50 Z1 I40 K80` will be translated in `Circular clockwise interpolation to [x=12.40, y=10, z=1] with center in [x=40, z=80]`
+#### Example
+
+* ```gcode
+  G90
+  G02 Z10 I40 J85
+  ``` 
+  will be translated to `Circular clockwise interpolation to [x=previous_x, y=previous_y, z=10] with center in [x=40, y=85]`
+
+* ```gcode
+  G90
+  G02 X12.40 Y50 Z1 I40 K80
+  ``` 
+  will be translated to `Circular clockwise interpolation to [x=12.4, y=50, z=1] with center in [x=40, z=80]`
+
+* ```gcode
+  G91
+  G02 Z10 I40 J85
+  ``` 
+  will be translated to `Circular clockwise interpolation to [z=10] with center in [x=40, y=85]`
+
+* ```gcode
+  G91
+  G02 X12.40 Y50 Z1 I40 K80
+  ``` 
+  will be translated to `Circular clockwise interpolation to [x=12.40, y=10, z=1] with center in [x=40, z=80]`
 
 ### G3
 This istruction is the "Counter-Clockwise Arc". 
