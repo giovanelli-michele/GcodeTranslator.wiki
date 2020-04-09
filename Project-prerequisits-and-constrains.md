@@ -281,7 +281,7 @@ The tool recognizes both `G97` and `g97`.
 `G97` will be translated in `Measure unit for speed rate instruction set to [rev/min]`
 
 ## Linear Coordinate
-This is the ANTlr structure uses for dealing with linear coordinate. 
+This is the ANTLR structure uses for dealing with linear coordinate. 
 ![linearCoordinate](https://user-images.githubusercontent.com/43436702/78892934-91d50400-7a6a-11ea-95ca-741353e8d6d9.png)
 
 As you can see this grantes the use of all the possible write combinations of the coordinates, but requires at least one coordinate.
@@ -290,10 +290,11 @@ It's senseless to allow the optionality of all coordinates.
 The tool recognizes both `X` and `x`, `Y` and `y` or `Z` and `z`.
 
 ## Circular Coordinate
-This is the ANTlr structure uses for dealing with circular coordinate. 
+This is the ANTLR structure uses for dealing with circular coordinate. 
 ![circularCoordinate](https://user-images.githubusercontent.com/43436702/78892920-88e43280-7a6a-11ea-95d4-8a781aed8485.png)
 
-As you can see, this granted the use of all the possible combinations of the coordinates of the center of the circonference, but requires at least two coordinates, indeed the center coordinate can't be expressed in relative mode, so for identifying a point in the space you have to use at least two value and a plan. The omitted value of the center coordinates is identified by the linear coordinates and with the relative plan.
+As you can see, this grantes the use of all the possible combinations of the coordinates of the center of the circonference, but requires at least two coordinates, indeed the center coordinate can't be expressed in relative mode. 
+So to identify a point in the space you have to use at least two values. The omitted value of the center coordinates is identified by the linear coordinates.
 
 The tool recognizes both `I` and `i`, `J` and `j` or `K` and `k`.
 
