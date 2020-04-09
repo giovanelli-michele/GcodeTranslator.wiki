@@ -29,25 +29,25 @@ but if you write `G000` or `G00...0` it's considered a semantic error.
   G90
   G0 Z10
   ``` 
-  will be translated to `Rapid positioning to [x=previous_x, y=previous_y, z=10]`
+  will be translated to `Rapid positioning to [x=previous_x, y=previous_y, z=10.0]`
 
 * ```gcode
   G90
   G00 X30 Y50 Z10
   ``` 
-  will be translated to `Rapid positioning to [x=30, y=50, z=10]`
+  will be translated to `Rapid positioning to [x=30.0, y=50.0, z=10.0]`
 
 * ```gcode
   G91
   G0 Z10
   ``` 
-  will be translated to `Rapid positioning to [z=10]`
+  will be translated to `Rapid positioning to [z=10.0]`
 
 * ```gcode
   G91
   G0 X30 Y50 Z10
   ``` 
-  will be translated to `Rapid positioning to [x=30, y=50, z=10]`
+  will be translated to `Rapid positioning to [x=30.0, y=50.0, z=10.0]`
 
 ### G1
 This istruction is the "Linear Move". 
@@ -77,19 +77,19 @@ but if you write `G001` or `G00...1` it's considered a semantic error.
   G90
   G01 X30.24 Y50.356 Z10
   ``` 
-  will be translated to `Linear interpolation to [x=30.24, y=50.356, z=10]`
+  will be translated to `Linear interpolation to [x=30.24, y=50.356, z=10.0]`
 
 * ```gcode
   G91
   G1 Z10
   ``` 
-  will be translated to `Linear interpolation to [z=10]`
+  will be translated to `Linear interpolation to [z=10.0]`
 
 * ```gcode
   G91
   G1 X30 Y50 Z10
   ``` 
-  will be translated to `Linear interpolation to [x=30, y=50, z=10]`
+  will be translated to `Linear interpolation to [x=30.0, y=50.0, z=10.0]`
 
 ### G2
 This istruction is the "Clockwise Arc". 
@@ -119,31 +119,31 @@ but if you write `G002` or `G00...2` it's considered a semantic error.
   G90
   G02 Z10 I40 J85
   ``` 
-  will be translated to `Circular clockwise interpolation to [x=previous_x, y=previous_y, z=10] with center in [x=40, y=85]`
+  will be translated to `Circular clockwise interpolation to [x=previous_x, y=previous_y, z=10.0] with center in [x=40.0, y=85.0]`
 
 * ```gcode
   G90
   g2 Z10 I40 J85
   ``` 
-  will be translated to `Circular clockwise interpolation to [x=previous_x, y=previous_y, z=10] with center in [x=40, y=85]`
+  will be translated to `Circular clockwise interpolation to [x=previous_x, y=previous_y, z=10.0] with center in [x=40.0, y=85.0]`
 
 * ```gcode
   G90
-  G02 X12.40 Y50 Z1 I40 K80
+  G02 X12.40 Y50 Z1 I40 J50 K80
   ``` 
-  will be translated to `Circular clockwise interpolation to [x=12.4, y=50, z=1] with center in [x=40, z=80]`
+  will be translated to `Circular clockwise interpolation to [x=12.4, y=50.0, z=1.0] with center in [x=40.0, y=50.0 z=80.0]`
 
 * ```gcode
   G91
   G02 Z10 I40 J85
   ``` 
-  will be translated to `Circular clockwise interpolation to [z=10] with center in [x=40, y=85]`
+  will be translated to `Circular clockwise interpolation to [z=10.0] with center in [x=40.0, y=85.0]`
 
 * ```gcode
   G91
-  G02 X12.40 Y50 Z1 I40 K80
+  G02 X12.40 Y50 Z1 I40 J50 K80
   ``` 
-  will be translated to `Circular clockwise interpolation to [x=12.40, y=10, z=1] with center in [x=40, z=80]`
+  will be translated to `Circular clockwise interpolation to [x=12.40, y=10.0, z=1.0] with center in [x=40.0, y=50.0, z=80.0]`
 
 ### G3
 This istruction is the "Counter-Clockwise Arc". 
@@ -165,10 +165,39 @@ You can write one of the following code:
 
 but if you write `G003` or `G00...3` it's considered a semantic error.
 
-#### Example
-`G3 Z10 I40 J85` will be translated in `Circular counterclockwise interpolation to [z=10] with center in [x=40, y=85]`
+**NOTE**: if it has been specified `G90`, the omitted coordinates in the istruction `G3` will be completed with the coordinates used in the previous istructions.
 
-`G03 X12.40 Y50 Z1 I40 K80` will be translated in `Circular counterclockwise interpolation to [x=12.40, y=10, z=1] with center in [x=40, z=80]`
+#### Example
+
+* ```gcode
+  G90
+  G03 Z10 I40 J85
+  ``` 
+  will be translated to `Circular counterclockwise interpolation to [x=previous_x, y=previous_y, z=10.0] with center in [x=40.0, y=85.0]`
+
+* ```gcode
+  G90
+  g3 Z10 I40 J85
+  ``` 
+  will be translated to `Circular counterclockwise interpolation to [x=previous_x, y=previous_y, z=10.0] with center in [x=40.0, y=85.0]`
+
+* ```gcode
+  G90
+  G03 X12.40 Y50 Z1 I40 J50 K80
+  ``` 
+  will be translated to `Circular counterclockwise interpolation to [x=12.4, y=50.0, z=1.0] with center in [x=40.0, y=50.0 z=80.0]`
+
+* ```gcode
+  G91
+  G03 Z10 I40 J85
+  ``` 
+  will be translated to `Circular counterclockwise  interpolation to [z=10.0] with center in [x=40.0, y=85.0]`
+
+* ```gcode
+  G91
+  G03 X12.40 Y50 Z1 I40 J50 K80
+  ``` 
+  will be translated to `Circular counterclockwise interpolation to [x=12.40, y=10.0, z=1.0] with center in [x=40.0, y=50.0, z=80.0]`
 
 ### G40
 This istruction is the "Compensation Tool Off". 
@@ -264,7 +293,9 @@ The tool recognizes both `X` and `x`, `Y` and `y` or `Z` and `z`.
 This is the ANTlr structure uses for dealing with circular coordinate. 
 ![circularCoordinate](https://user-images.githubusercontent.com/43436702/78892920-88e43280-7a6a-11ea-95d4-8a781aed8485.png)
 
-As you can see this grantes the use of all the possible write combinations of the coordinates, but requires at least two coordinate, indeed the circular coordinate can't be expressed in relative mode, so for identifying a point in the plan you have to use at least two value. The last one value is the  same plan.
+As you can see, this granted the use of all the possible combinations of the coordinates of the center of the circonference, but requires at least two coordinates, indeed the center coordinate can't be expressed in relative mode, so for identifying a point in the space you have to use at least two value and a plan. The omitted value of the center's coordinates is identified by the linear coordinates.
+
+The tool recognizes both `I` and `i`, `J` and `j` or `K` and `k`.
 
 ## Technological instructions
 These instructions are used in order to enable or disable a particular function for the Numeric Control Machine, or to set a particular working mode. `S`, `E`, `F`, `M` and `T`-Instructions are part of the technological instructions and are managed in this tool.
