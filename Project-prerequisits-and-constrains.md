@@ -11,9 +11,15 @@ This istruction is the "Rapid Move".
 It needs at least one coordinate x, y or z. 
 If you specify more then one coordinate you can write them in the order that you like.
 
-For more details of the linearCoordine see 
+You can also write `G0` or `G00`, but if you write `G000` or `G00...0`it's consider a semantic error.
+
+For more details of the linearCoordine see [Linear Coordinate](https://github.com/giovanelli-michele/GcodeTranslator/wiki/Project-prerequisits-and-constrains#linear-coordinate)
 
 #### Example
+`G0 Z10`
+`G00 X30 Y50 Z1`
+
+### G1
 
 
 ## Linear Coordinate
