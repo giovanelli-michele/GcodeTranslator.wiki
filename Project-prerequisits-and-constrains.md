@@ -378,5 +378,5 @@ A comment requires a full dedicated line. It is not possible to put a comment af
 
 #### Example
 
-*`;This is a comment` will be translated to `/* this is a comment */`
+* `;This is a comment` will be translated to `/* this is a comment */`
 * This code will generate a sintax error `G01 X10 ;This is a comment`
