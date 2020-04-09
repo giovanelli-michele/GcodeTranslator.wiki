@@ -21,19 +21,33 @@ You can write one of the following code:
 
 but if you write `G000` or `G00...0` it's considered a semantic error.
 
+**NOTE**: if it has been specified `G90`, the omitted coordinates in the istruction `G0` will be completed with the coordinates used in the previous istructions. 
+
 #### Example
 
 * ```gcode
   G90
   G0 Z10
   ``` 
-  will be translate in `Rapid positioning to [x=previous_x, y=previous_y, z=10]`
+  will be translated in `Rapid positioning to [x=previous_x, y=previous_y, z=10]`
 
 * ```gcode
   G90
   G00 X30 Y50 Z1
   ``` 
-  will be translate in `Rapid positioning to [x=30, y=50, z=10]`
+  will be translated in `Rapid positioning to [x=30, y=50, z=10]`
+
+* ```gcode
+  G91
+  G0 Z10
+  ``` 
+  will be translated in `Rapid positioning to [z=10]`
+
+* ```gcode
+  G91
+  G0 X30 Y50 Z1
+  ``` 
+  will be translated in `Rapid positioning to [x=30, y=50, z=10]`
 
 ### G1
 This istruction is the "Linear Move". 
@@ -51,9 +65,9 @@ You can write one of the following code:
 but if you write `G001` or `G00...1` it's considered a semantic error.
 
 #### Example
-`G1 Z10` will be translate in `Linear interpolation positioning to [z=10]`
+`G1 Z10` will be translated in `Linear interpolation positioning to [z=10]`
 
-`G01 X30 Y50 Z1` will be translate in `Linear interpolation positioning to [x=30, y=50, z=10]`
+`G01 X30 Y50 Z1` will be translated in `Linear interpolation positioning to [x=30, y=50, z=10]`
 
 ### G2
 This istruction is the "Clockwise Arc". 
@@ -76,9 +90,9 @@ You can write one of the following code:
 but if you write `G002` or `G00...2` it's considered a semantic error.
 
 #### Example
-`G2 Z10 I40 J85` will be translate in `Circular clockwise interpolation to [z=10] with center in [x=40, y=85]`
+`G2 Z10 I40 J85` will be translated in `Circular clockwise interpolation to [z=10] with center in [x=40, y=85]`
 
-`G02 X12.40 Y50 Z1 I40 K80` will be translate in `Circular clockwise interpolation to [x=12.40, y=10, z=1] with center in [x=40, z=80]`
+`G02 X12.40 Y50 Z1 I40 K80` will be translated in `Circular clockwise interpolation to [x=12.40, y=10, z=1] with center in [x=40, z=80]`
 
 ### G3
 This istruction is the "Counter-Clockwise Arc". 
@@ -101,9 +115,9 @@ You can write one of the following code:
 but if you write `G003` or `G00...3` it's considered a semantic error.
 
 #### Example
-`G3 Z10 I40 J85` will be translate in `Circular counterclockwise interpolation to [z=10] with center in [x=40, y=85]`
+`G3 Z10 I40 J85` will be translated in `Circular counterclockwise interpolation to [z=10] with center in [x=40, y=85]`
 
-`G03 X12.40 Y50 Z1 I40 K80` will be translate in `Circular counterclockwise interpolation to [x=12.40, y=10, z=1] with center in [x=40, z=80]`
+`G03 X12.40 Y50 Z1 I40 K80` will be translated in `Circular counterclockwise interpolation to [x=12.40, y=10, z=1] with center in [x=40, z=80]`
 
 ### G40
 This istruction is the "Compensation Tool Off". 
@@ -112,9 +126,7 @@ It doesn't need any other parameters.
 The tool recognizes both `G40` and `g40`.
 
 #### Example
-`G40` will be translate in `Tool radius compensation disabled`
-
-`g40` will be translate in `Tool radius compensation disabled`
+`G40` will be translated in `Tool radius compensation disabled`
 
 ### G41
 This istruction is the "Compensation Tool Left". 
@@ -123,9 +135,7 @@ It doesn't need any other parameters.
 The tool recognizes both `G41` and `g41`.
 
 #### Example
-`G41` will be translate in `Tool radius compensation left`
-
-`g41` will be translate in `Tool radius compensation left`
+`G41` will be translated in `Tool radius compensation left`
 
 ### G42
 This istruction is the "Compensation Tool Right". 
@@ -134,9 +144,7 @@ It doesn't need any other parameters.
 The tool recognizes both `G42` and `g42`.
 
 #### Example
-`G42` will be translate in `Tool radius compensation right`
-
-`g42` will be translate in `Tool radius compensation right`
+`G42` will be translated in `Tool radius compensation right`
 
 ### G90
 This istruction is the "Set to Absolute Positioning". 
@@ -145,9 +153,7 @@ It doesn't need any other parameters.
 The tool recognizes both `G90` and `g90`.
 
 #### Example
-`G90` will be translate in `Absolute programming`
-
-`g90` will be translate in `Absolute programming`
+`G90` will be translated in `Absolute programming`
 
 ### G91
 This istruction is the "Set to Relative Positioning". 
@@ -156,9 +162,7 @@ It doesn't need any other parameters.
 The tool recognizes both `G91` and `g91`.
 
 #### Example
-`G91` will be translate in `Incremental programming`
-
-`g91` will be translate in `Incremental programming`
+`G91` will be translated in `Incremental programming`
 
 ### G94
 This istruction is the "Feed Rate Mode (Units per Minute)". 
@@ -167,9 +171,7 @@ It doesn't need any other parameters.
 The tool recognizes both `G94` and `g94`.
 
 #### Example
-`G94` will be translate in `Measure unit for feed rate instruction set to [mm/min]`
-
-`g94` will be translate in `Measure unit for feed rate instruction set to [mm/min]`
+`G94` will be translated in `Measure unit for feed rate instruction set to [mm/min]`
 
 ### G95
 This istruction is the "Feed Rate Mode (Units per Revolution)". 
@@ -178,9 +180,7 @@ It doesn't need any other parameters.
 The tool recognizes both `G95` and `g95`.
 
 #### Example
-`G95` will be translate in `Measure unit for feed rate instruction set to [mm/rev]`
-
-`g95` will be translate in `Measure unit for feed rate instruction set to [mm/rev]`
+`G95` will be translated in `Measure unit for feed rate instruction set to [mm/rev]`
 
 ### G96
 This istruction is the "Speed Rate Mode (Units per Minute)". 
@@ -189,9 +189,7 @@ It doesn't need any other parameters.
 The tool recognizes both `G96` and `g96`.
 
 #### Example
-`G96` will be translate in `Measure unit for speed rate instruction set to [m/min]`
-
-`g96` will be translate in `Measure unit for speed rate instruction set to [m/min]`
+`G96` will be translated in `Measure unit for speed rate instruction set to [m/min]`
 
 ### G97
 This istruction is the "Speed Rate Mode (Units per Revolution)". 
@@ -200,9 +198,7 @@ It doesn't need any other parameters.
 The tool recognizes both `G97` and `g97`.
 
 #### Example
-`G97` will be translate in `Measure unit for speed rate instruction set to [rev/min]`
-
-`g97` will be translate in `Measure unit for speed rate instruction set to [rev/min]`
+`G97` will be translated in `Measure unit for speed rate instruction set to [rev/min]`
 
 ## Linear Coordinate
 This is the ANTlr structure uses for dealing with linear coordinate. 
