@@ -53,7 +53,7 @@ If you specify more then one coordinate you can write them in the order that you
 
 For more details of the linearCoordine see [Linear Coordinate](https://github.com/giovanelli-michele/GcodeTranslator/wiki/Project-prerequisits-and-constrains#linear-coordinate)
 
-It needs at least two coordinate `I`, `J` or `K`, for specifying coordinate of the center of the circonference. 
+It needs at least two coordinate `I`, `J` or `K`, for specifying the coordinate of the center of the circonference. 
 If you specify more then two coordinate you can write them in the order that you like.
 
 For more details of the Linear Coordinate see [Circular Coordinate](https://github.com/giovanelli-michele/GcodeTranslator/wiki/Project-prerequisits-and-constrains#circular-coordinate)
