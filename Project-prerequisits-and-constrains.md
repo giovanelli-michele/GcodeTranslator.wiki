@@ -59,17 +59,42 @@ If you specify more then two coordinate you can write them in the order that you
 For more details of the Linear Coordinate see [Circular Coordinate](https://github.com/giovanelli-michele/GcodeTranslator/wiki/Project-prerequisits-and-constrains#circular-coordinate)
 
 You can also write:
-* `G1`
-* `G01`
-* `g1`
-* `g01`
+* `G2`
+* `G02`
+* `g2`
+* `g02`
 
-but if you write `G001` or `G00...1` it's considered a semantic error.
+but if you write `G002` or `G00...2` it's considered a semantic error.
 
 #### Example
-`G1 Z10` will be translate in `Linear interpolation positioning to [z=10]`
+`G2 Z10 I40 J85` will be translate in `Circular clockwise interpolation to [z=10] with center in [x=40, y=85]`
 
-`G01 X30 Y50 Z1` will be translate in `Linear interpolation positioning to [z=10]`
+`G02 X12.40 Y50 Z1 I40 K80` will be translate in `Circular clockwise interpolation to [x=12.40, y=10, z=1] with center in [x=40, z=80]`
+
+### G3
+This istruction is the "Counter-Clockwise Arc". 
+It needs at least one coordinate `X`, `Y` or `Z` for specifying the arrival coordinate. 
+If you specify more then one coordinate you can write them in the order that you like.
+
+For more details of the linearCoordine see [Linear Coordinate](https://github.com/giovanelli-michele/GcodeTranslator/wiki/Project-prerequisits-and-constrains#linear-coordinate)
+
+It needs at least two coordinate `I`, `J` or `K`, for specifying the coordinate of the center of the circonference. 
+If you specify more then two coordinate you can write them in the order that you like.
+
+For more details of the Linear Coordinate see [Circular Coordinate](https://github.com/giovanelli-michele/GcodeTranslator/wiki/Project-prerequisits-and-constrains#circular-coordinate)
+
+You can also write:
+* `G3`
+* `G03`
+* `g3`
+* `g03`
+
+but if you write `G003` or `G00...3` it's considered a semantic error.
+
+#### Example
+`G3 Z10 I40 J85` will be translate in `Circular counterclockwise interpolation to [z=10] with center in [x=40, y=85]`
+
+`G03 X12.40 Y50 Z1 I40 K80` will be translate in `Circular counterclockwise interpolation to [x=12.40, y=10, z=1] with center in [x=40, z=80]`
 
 ## Linear Coordinate
 metti immagine
