@@ -1,6 +1,6 @@
 This section describes the semantic errors that the translator is able to recognize and report.
 
-## `ERR_UNAUTHORIZED_TOOL_CHANGE_OP`
+### `ERR_UNAUTHORIZED_TOOL_CHANGE_OP`
 This error is detected when the translator detects a `M06` instruction without a `T` instruction immediately after.
 
 If this type of error is recognized, in the error list will be added the following message
@@ -10,7 +10,7 @@ Change tool requested but no tool specified
 
 See also [T-Instruction](https://github.com/giovanelli-michele/GcodeTranslator/wiki/Project-prerequisits-and-constrains#t-instruction)
 
-## `ERR_UNAUTHORIZED_TOOL_OP`
+### `ERR_UNAUTHORIZED_TOOL_OP`
 This error is detected when the translator detects a `T` instruction without a `M06` instruction immediately before.
 
 If this type of error is recognized, in the error list will be added the following message
@@ -20,7 +20,7 @@ Tool [T] specified without change request
 
 See also [T-Instruction](https://github.com/giovanelli-michele/GcodeTranslator/wiki/Project-prerequisits-and-constrains#t-instruction)
 
-## `ERR_UNKNOWN_G_INSTRUCTION`
+### `ERR_UNKNOWN_G_INSTRUCTION`
 This error is detected when the translator detects a `G` instruction with an unknown number.
 
 If this type of error is recognized, in the error list will be added the following message
@@ -28,7 +28,7 @@ If this type of error is recognized, in the error list will be added the followi
 G Instruction [gInstructionDetected] hasn't been identified and won't be handled
 ```
 
-## `ERR_UNKNOWN_M_INSTRUCTION`
+### `ERR_UNKNOWN_M_INSTRUCTION`
 This error is detected when the translator detects a `M` instruction with an unknown number.
 
 If this type of error is recognized, in the error list will be added the following message
