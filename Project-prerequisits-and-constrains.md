@@ -6,6 +6,8 @@ The managed istructions, the sintax required and structures of the simplified G-
 This is the structure use in ANTLRWorks to manage the G instructions.
 ![geometricInstruction](https://user-images.githubusercontent.com/43436702/78883215-7ad9e600-7a59-11ea-833b-1d4e6c7f9d23.png)
 
+As you can see, you can't concatenate two G-instructions in the same line.
+
 ### G0
 This istruction is the "Rapid Move". 
 It needs at least one coordinate `X`, `Y` or `Z`. 
