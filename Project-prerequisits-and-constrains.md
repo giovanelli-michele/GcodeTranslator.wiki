@@ -58,7 +58,7 @@ If you specify more then two coordinate you can write them in the order that you
 
 For more details of the Linear Coordinate see [Circular Coordinate](https://github.com/giovanelli-michele/GcodeTranslator/wiki/Project-prerequisits-and-constrains#circular-coordinate)
 
-You can also write:
+You can write one of the following code:
 * `G2`
 * `G02`
 * `g2`
@@ -83,7 +83,7 @@ If you specify more then two coordinate you can write them in the order that you
 
 For more details of the Linear Coordinate see [Circular Coordinate](https://github.com/giovanelli-michele/GcodeTranslator/wiki/Project-prerequisits-and-constrains#circular-coordinate)
 
-You can also write:
+You can write one of the following code:
 * `G3`
 * `G03`
 * `g3`
@@ -96,13 +96,119 @@ but if you write `G003` or `G00...3` it's considered a semantic error.
 
 `G03 X12.40 Y50 Z1 I40 K80` will be translate in `Circular counterclockwise interpolation to [x=12.40, y=10, z=1] with center in [x=40, z=80]`
 
+### G40
+This istruction is the "Compensation Tool Off". 
+It doesn't need any other parameters. 
+
+The tool recognizes both `G40` and `g40`.
+
+#### Example
+`G40` will be translate in `Tool radius compensation disabled`
+
+`g40` will be translate in `Tool radius compensation disabled`
+
+### G41
+This istruction is the "Compensation Tool Left". 
+It doesn't need any other parameters. 
+
+The tool recognizes both `G41` and `g41`.
+
+#### Example
+`G41` will be translate in `Tool radius compensation left`
+
+`g41` will be translate in `Tool radius compensation left`
+
+### G42
+This istruction is the "Compensation Tool Right". 
+It doesn't need any other parameters. 
+
+The tool recognizes both `G42` and `g42`.
+
+#### Example
+`G42` will be translate in `Tool radius compensation right`
+
+`g42` will be translate in `Tool radius compensation right`
+
+### G90
+This istruction is the "Set to Absolute Positioning". 
+It doesn't need any other parameters. 
+
+The tool recognizes both `G90` and `g90`.
+
+#### Example
+`G90` will be translate in `Absolute programming`
+
+`g90` will be translate in `Absolute programming`
+
+### G91
+This istruction is the "Set to Relative Positioning". 
+It doesn't need any other parameters. 
+
+The tool recognizes both `G91` and `g91`.
+
+#### Example
+`G91` will be translate in `Incremental programming`
+
+`g91` will be translate in `Incremental programming`
+
+### G94
+This istruction is the "Feed Rate Mode (Units per Minute)". 
+It doesn't need any other parameters. 
+
+The tool recognizes both `G94` and `g94`.
+
+#### Example
+`G94` will be translate in `Measure unit for feed rate instruction set to [mm/min]`
+
+`g94` will be translate in `Measure unit for feed rate instruction set to [mm/min]`
+
+### G95
+This istruction is the "Feed Rate Mode (Units per Revolution)". 
+It doesn't need any other parameters. 
+
+The tool recognizes both `G95` and `g95`.
+
+#### Example
+`G95` will be translate in `Measure unit for feed rate instruction set to [mm/rev]`
+
+`g95` will be translate in `Measure unit for feed rate instruction set to [mm/rev]`
+
+### G96
+This istruction is the "Speed Rate Mode (Units per Minute)". 
+It doesn't need any other parameters. 
+
+The tool recognizes both `G96` and `g96`.
+
+#### Example
+`G96` will be translate in `Measure unit for speed rate instruction set to [m/min]`
+
+`g96` will be translate in `Measure unit for speed rate instruction set to [m/min]`
+
+### G97
+This istruction is the "Speed Rate Mode (Units per Revolution)". 
+It doesn't need any other parameters. 
+
+The tool recognizes both `G97` and `g97`.
+
+#### Example
+`G97` will be translate in `Measure unit for speed rate instruction set to [rev/min]`
+
+`g97` will be translate in `Measure unit for speed rate instruction set to [rev/min]`
+
 ## Linear Coordinate
-metti immagine
+This is the ANTlr structure uses for dealing with linear coordinate. 
+![linearCoordinate](https://user-images.githubusercontent.com/43436702/78892934-91d50400-7a6a-11ea-95ca-741353e8d6d9.png)
 
-scrivi che possono essere scritte in maiuscolo e minuscolo
+As you can see this grantes the use of all the possible write combinations of the coordinates, but requires at least one coordinate.
+It's senseless to allow the optionality of all coordinates.
 
+The tool recognizes both `X` and `x`, `Y` and `y` or `Z` and `z`.
 
 ## Circular Coordinate
+This is the ANTlr structure uses for dealing with circular coordinate. 
+![circularCoordinate](https://user-images.githubusercontent.com/43436702/78892920-88e43280-7a6a-11ea-95d4-8a781aed8485.png)
+
+As you can see this grantes the use of all the possible write combinations of the coordinates, but requires at least two coordinate, indeed the circular coordinate can't be expressed in relative mode, so for identifying a point in the plan you have to use at least two value. The last one value is the  same plan.
 
 ## Technological instructions
 These instructions are used in order to enable or disable a particular function for the Numeric Control Machine, or to set a particular working mode. `S`, `E`, `F`, `M` and `T`-Instructions are part of the technological instructions and are managed in this tool.
